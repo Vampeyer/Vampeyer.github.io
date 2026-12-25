@@ -85,6 +85,7 @@ window.onload = async function() {
   }
   if (document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]) {
     server = parseInt(document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]);
+    if (isNaN(server)) { server = 1; }
     console.log('server value found loaded:', server);
     if (document.cookie.split('; ').find((row) => row.startsWith('watchId='))?.split('=')[1]) {
       if (document.cookie.split('; ').find((row) => row.startsWith('watchType='))?.split('=')[1]) {
@@ -93,10 +94,8 @@ window.onload = async function() {
           updateRecommendedAndSimilar();
         }
         if (document.cookie.split('; ').find((row) => row.startsWith('watchType='))?.split('=')[1] === "tv") {
-          if (document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1] && document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1]) {
-            updateTvContainer();
-            updateRecommendedAndSimilar();
-          }
+          updateTvContainer();
+          updateRecommendedAndSimilar();
         }
       }
     }
@@ -860,6 +859,7 @@ function updateMovieContainer() {
   //var server = parseInt(document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]);
   //var id; //Here we will load it from the document cookies
   var server = parseInt(document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]);
+  if (isNaN(server)) { server = 1; }
   var watchType = document.cookie.split('; ').find((row) => row.startsWith('watchType='))?.split('=')[1];
   console.log(watchType);
   console.log(server);
@@ -875,6 +875,8 @@ function updateMovieContainer() {
     id = cookieValue;
     //updateMovieAdServers(id);
     updateHistory(id, "movie", null, null);
+    // Keep iframes unsandboxed so players that reject <iframe sandbox> can load;
+    // MainActivity blocks popup windows, top-frame redirects, and third-party modal traps.
     if (server === 1) {
       fetch(`https://api.themoviedb.org/3/movie/${id}/external_ids`, {
         method: 'GET',
@@ -885,26 +887,23 @@ function updateMovieContainer() {
       }).then((response) => response.json())
         .then((data) => {
           console.log(data);
-          //document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-          document.getElementById("watchMoviePlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
+          document.getElementById("watchMoviePlayer").removeAttribute('sandbox');
           document.getElementById("watchMoviePlayer").setAttribute('src', `https://dbgo.fun/imdb.php?id=${data.imdb_id}`);
           //console.log(data);
         }).catch(e => {
-          //console.log(e);
+          console.log(e);
         });
     }
     if (server === 2) {
-      document.getElementById("watchMoviePlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
+      document.getElementById("watchMoviePlayer").removeAttribute('sandbox');
       document.getElementById("watchMoviePlayer").setAttribute('src', 'https://databasegdriveplayer.xyz/player.php?tmdb=' +id+'/');//13612
     }
     if (server === 3) {
       document.getElementById("watchMoviePlayer").removeAttribute('sandbox');
-      //document.getElementById("watchMoviePlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
       document.getElementById("watchMoviePlayer").setAttribute('src', 'https://v2.vidsrc.me/embed/'+id+'/');//13612
     }
 
     if (server === 4) {
-      //document.getElementById("watchMoviePlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
       document.getElementById("watchMoviePlayer").removeAttribute('sandbox');
       document.getElementById("watchMoviePlayer").setAttribute('src', `https://www.2embed.org/embed/tmdb/movie?id=${id}/`);//13612
     }
@@ -922,11 +921,10 @@ function updateMovieContainer() {
           .then((data) => {
             console.log(data);
             document.getElementById("watchMoviePlayer").removeAttribute('sandbox');
-            //document.getElementById("watchMoviePlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
             document.getElementById("watchMoviePlayer").setAttribute('src', `https://gomo.to/movie/${data.imdb_id}/`);
             //console.log(data);
           }).catch(e => {
-            ////console.log(e);
+            console.log(e);
           });
       } catch (e) { //console.log(e); }
       }
@@ -952,7 +950,8 @@ function updateMovieContainer() {
 function updateTvContainer() {
   bookmarkInit();
   var id; //Here we will load it from the document cookies
-  var season = document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1];
+  var season = parseInt(document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1]);
+  if (isNaN(season)) { season = 1; }
   //var episode = document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1];
   if (document.cookie.split('; ').find((rowc) => rowc.startsWith('watchType=tv'))) {
 
@@ -978,36 +977,30 @@ function updateTvContainer() {
         //console.log(data);
         document.getElementById("listofseasons").innerHTML = "";
         objlist = [];
-        for (var json of data.seasons) {
-          if (json.name !== null && !json.name.startsWith("Special")) {
-            var obj = {
-              "season": json.season_number,
-              "episode_count": json.episode_count
-            };
-            obj.season = json.season_number;
-            obj.episode_count = json.episode_count;
-            objlist.push(obj);
-            const seasonelement = document.createElement("li");
-            seasonelement.innerHTML = `Season ${json.season_number}`;
-            seasonelement.setAttribute("class", "card2");
-            seasonelement.setAttribute('name', 'season');
-            seasonelement.setAttribute("onclick", `getepisodes(${json.season_number})`);
-            //newelement.setAttribute("onclick", `cardclicked(${json.id}, "${json.name}", "tv");`);
-            document.getElementById("listofseasons").appendChild(seasonelement);
-            //Then we for loop for each episode count and append the episode amount to the object!
-            /*for(var i=0; json.episode_count> i; i++){
-            const newelement =  document.createElement("div");
-            newelement.innerHTML=`Episode ${json.episode_number}`;
-            newelement.setAttribute("class", "seasonobj");
-            //newelement.setAttribute("onclick", `cardclicked(${json.id}, "${json.name}", "tv");`);
-            document.getElementById("stonertvlist").appendChild(newelement);
-            }*/
+        if (Array.isArray(data.seasons)) {
+          for (var json of data.seasons) {
+            if (json.name !== null && !json.name.startsWith("Special") && json.episode_count > 0) {
+              var obj = {
+                "season": json.season_number,
+                "episode_count": json.episode_count
+              };
+              objlist.push(obj);
+              const seasonelement = document.createElement("li");
+              seasonelement.innerHTML = `Season ${json.season_number}`;
+              seasonelement.setAttribute("class", "card2");
+              seasonelement.setAttribute('name', 'season');
+              seasonelement.setAttribute('data-season', json.season_number);
+              seasonelement.setAttribute("onclick", `getepisodes(${json.season_number})`);
+              document.getElementById("listofseasons").appendChild(seasonelement);
+            }
           }
         }
         //console.log(objlist);
-        getepisodes(season);
+        if (objlist.length > 0) {
+          getepisodes(season);
+        }
       }).catch(e => {
-        ////console.log(e);
+        console.log(e);
       });
 
   }
@@ -1017,7 +1010,7 @@ function updateServer(n) {
   const cookieValue = document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1];
 
   const cookieValue2 = document.cookie.split('; ').find((row) => row.startsWith('watchType='))?.split('=')[1];
-  if (cookieValue === n) {
+  if (parseInt(cookieValue) === n) {
     return;
   } else {
     server = n;
@@ -1060,42 +1053,39 @@ function updateServer(n) {
     if (cookieValue2 === "movie") { // is movie!
       updateMovieContainer();
     } else { // Else Tv show 
-      var season = document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1];
-      var episode = document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1];
-      updateTvPlayer(season, episode);
+      var season = parseInt(document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1]);
+      var episode = parseInt(document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1]);
+      updateTvPlayer(isNaN(season) ? 1 : season, isNaN(episode) ? 1 : episode);
     }
   }// End of not the same server clicked!
 }
 
 function getepisodes(n) {
-  var result = objlist.find(tree => (tree.season === parseInt(n)));
-  var episodecookie = document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1];
-  //var seasoncookie = document.cookie.split('; ').find((row) => row.startsWith('season='))?.split('=')[1];
-
-  //if (parseInt(seasoncookie) === n) {
-  //console.log(n);
-  //console.log(result);
+  if (!objlist || objlist.length === 0) {
+    return;
+  }
+  var parsedSeason = parseInt(n);
+  var result = objlist.find(tree => (tree.season === parsedSeason));
+  if (!result) {
+    result = objlist[0];
+    parsedSeason = result.season;
+  }
+  var episodecookie = parseInt(document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1]);
+  if (isNaN(episodecookie) || episodecookie < 1 || episodecookie > result.episode_count) {
+    episodecookie = 1;
+  }
   document.getElementById("listofepisodes").innerHTML = "";
   for (var i = 0; result.episode_count > i; i++) {
     const newelement = document.createElement("div");
     newelement.innerHTML = `Episode ${(i + 1)}`;
     newelement.setAttribute("class", "card2");
     newelement.setAttribute('name', 'episode');
-    if (parseInt(episodecookie) === (i + 1)) { newelement.setAttribute('data-tag', 'checked'); }
-    newelement.setAttribute("onclick", `updateTvPlayer(${n}, "${(i + 1)}");`);
+    newelement.setAttribute('data-episode', i + 1);
+    if (episodecookie === (i + 1)) { newelement.setAttribute('data-tag', 'checked'); }
+    newelement.setAttribute("onclick", `updateTvPlayer(${parsedSeason}, "${(i + 1)}");`);
     document.getElementById("listofepisodes").appendChild(newelement);
   }
-  if (document.cookie.split('; ').find((row) => row.startsWith('episode'))) {
-    var episodecookie = document.cookie.split('; ').find((row) => row.startsWith('episode='))?.split('=')[1];
-    updateTvPlayer(n, parseInt(episodecookie));
-    //updateTvAdServers(document.cookie.split('; ').find((row) => row.startsWith('watchId='))?.split('=')[1], n, episodecookie);
-    //console.log('Howdy dudoidoo');
-  } else {
-    updateTvPlayer(n, 1);
-  }
-  /*} else {
- 
-  }*/
+  updateTvPlayer(parsedSeason, episodecookie);
 }
 
 function getTvExternalIds(id) {
@@ -1116,6 +1106,10 @@ function getTvExternalIds(id) {
 }
 
 function updateTvPlayer(season, episode) {
+  season = parseInt(season);
+  episode = parseInt(episode);
+  if (isNaN(season) || season < 0) { season = 1; }
+  if (isNaN(episode) || episode < 1) { episode = 1; }
   const d = new Date();
   d.setTime(d.getTime() + (7 * 24 * 60 * 60 * 1000));
   var kia = "expires=" + d.toUTCString();
@@ -1127,55 +1121,42 @@ function updateTvPlayer(season, episode) {
   var i = 1
   for (var v of document.getElementsByName("episode")) {
     if (v.getAttribute('data-tag') === 'checked') {
-      console.log('Found!');
       v.removeAttribute('data-tag');
     }
-    if (i === parseInt(episode)) {
-      console.log('YESS!')
+    var epAttr = parseInt(v.getAttribute('data-episode'));
+    if ((isNaN(epAttr) ? i : epAttr) === episode) {
       v.setAttribute('data-tag', 'checked');
-      console.log(i);
-      console.log(v);
     }
-    console.log(i);
-    console.log(v);
     i = i + 1;
   }
   i = 1;
   for (var v of document.getElementsByName("season")) {
     if (v.getAttribute('data-tag') === 'checked') {
-      //console.log('Found!');
       v.removeAttribute('data-tag');
     }
-    if (parseInt(i) === parseInt(season)) {
-      //console.log('YESS!')
+    var seasonAttr = parseInt(v.getAttribute('data-season'));
+    if ((isNaN(seasonAttr) ? i : seasonAttr) === season) {
       v.setAttribute('data-tag', 'checked');
     }
-    //console.log(season);
-    //console.log(i);
-    //console.log(v);
     i = i + 1;
   }
   var server = parseInt(document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]);
+  if (isNaN(server)) { server = 1; }
   i = 1;
   for (var v of document.getElementsByName("server")) {
     if (v.getAttribute('data-tag') === 'checked') {
-      //console.log('Found!');
       v.removeAttribute('data-tag');
     }
     if (parseInt(i) === server) {
-      //console.log('YESS!')
       v.setAttribute('data-tag', 'checked');
     }
-    //console.log(server);
-    //console.log(i);
-    //console.log(v);
     i = i + 1;
   }
 
   bookmarkInit();
   updateHistory(id, "tv", season, episode);
-  //updateTvAdServers(id, season, episode);
-  //updateHistory(id, season, episode);
+  // Keep iframes unsandboxed so players that reject <iframe sandbox> can load;
+  // MainActivity blocks popup windows, top-frame redirects, and third-party modal traps.
   if (server === 1) {
     fetch(`https://api.themoviedb.org/3/tv/${id}/external_ids`, {
       method: 'GET',
@@ -1185,52 +1166,40 @@ function updateTvPlayer(season, episode) {
       }
     }).then((response) => response.json())
       .then((data) => {
-        //document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-        document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
+        document.getElementById("watchTvPlayer").removeAttribute('sandbox');
         document.getElementById("watchTvPlayer").setAttribute('src', `https://dbgo.fun/tv-imdb.php?id=${data.imdb_id}&s=${season}`);
-        //console.log(data);
       }).catch(e => {
-        //console.log(e);
+        console.log(e);
       });
   }
   if (server === 2) {
-    document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
+    document.getElementById("watchTvPlayer").removeAttribute('sandbox');
     document.getElementById("watchTvPlayer").setAttribute('src', `https://databasegdriveplayer.xyz/player.php?type=series&tmdb=${id}&season=${season}&episode=${episode}`);
   }
   if (server === 3) {
-    //document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
     document.getElementById("watchTvPlayer").removeAttribute('sandbox');
     document.getElementById("watchTvPlayer").setAttribute('src', `https://v2.vidsrc.me/embed/${id}/${season}-${episode}/`);
   }
 
   if (server === 4) {
     document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-    //document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-same-origin allow-scripts allow-top-navigation");
     document.getElementById("watchTvPlayer").setAttribute('src', `https://www.2embed.org/embed/tmdb/tv?id=${id}&s=${season}&e=${episode}`);
-  }//https://www.2embed.to/embed/tmdb/tv?id=76479&s=1&e=1
+  }
 
   if (server === 5) {
     try {
       document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-      if (season < 10) { season = "0" + season; }
-      if (episode < 10) { episode = "0" + episode; }
-      document.getElementById("watchTvPlayer").setAttribute('src', `https://gomo.to/show/${namee.replaceAll(" ", "-")}/${season}-${episode}`);
+      var sStr = season < 10 ? "0" + season : "" + season;
+      var eStr = episode < 10 ? "0" + episode : "" + episode;
+      var showName = decodeURIComponent(namee || "");
+      document.getElementById("watchTvPlayer").setAttribute('src', `https://gomo.to/show/${showName.replaceAll(" ", "-")}/${sStr}-${eStr}`);
     } catch (e) { return; }
   }
 
   if (server === 6) {
     try {
-      //document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-      //document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-same-origin allow-scripts allow-top-navigation");
+      document.getElementById("watchTvPlayer").removeAttribute('sandbox');
       document.getElementById("watchTvPlayer").setAttribute('src', `https://superembed.streampal.repl.co/?video_id=${id}&tmdb=1&s=${season}&e=${episode}`);
-      document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation");
-      //document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-      /*var Loc = (server - 6);
-      if (adServersList[Loc].server === "doodstream" || adServersList[Loc].server === "streamsb" || adServersList[Loc].server === "highload" || adServersList[Loc].server === "fembed" || adServersList[Loc].server === "vidcloud" || adServersList[Loc].server === "mixdrop") {
-        //console.log("Its sandbox detection so removing sandbox please have ad blocker or brave browser recommended!");
-        document.getElementById("watchTvPlayer").removeAttribute('sandbox');
-        else { document.getElementById("watchTvPlayer").setAttribute('sandbox', "allow-forms allow-modals allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation"); }*/
-      //document.getElementById("watchTvPlayer").setAttribute('src', adServersList[Loc].url);
     } catch (e) { return; }
   }
 }
@@ -1281,6 +1250,10 @@ function cardclicked(id, name, type) {
     document.getElementById("tabwatch").checked = true;
   } else {
     //console.log('Else');
+    if (!document.cookie.split('; ').find((row) => row.startsWith('server='))?.split('=')[1]) {
+      document.cookie = "server=1; SameSite=strict; Secure; " + kia;
+      server = 1;
+    }
     updatewatchIdAndEtc(id, type, name);
 
     //Here Right above we will add in the updateRecommendedAndSimilar
