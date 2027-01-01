@@ -244,7 +244,7 @@ img {
   height: auto;
 }
 
-.footerClass { 
+.footerClass {
     display: flex;
     justify-content: center;
     font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
@@ -256,7 +256,118 @@ img {
   height: auto;
 }
 
-  @font-face { 
+.doc-section {
+  background: #363845;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 15px 10px;
+}
+
+.doc-section h3 {
+  color: #a56ee7;
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #555;
+  padding-bottom: 8px;
+}
+
+.doc-section h4 {
+  color: #ccc;
+  font-size: 1.1em;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.doc-section p {
+  color: #ddd;
+  line-height: 1.7;
+  text-align: left;
+  padding: 5px 0;
+}
+
+.doc-list {
+  color: #ddd;
+  padding-left: 25px;
+  line-height: 1.8;
+}
+
+.doc-list li {
+  margin-bottom: 6px;
+}
+
+.doc-list li b {
+  color: #c9a0ff;
+}
+
+.code-block {
+  background: #1e1e2e;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.code-block code {
+  color: #a0e8af;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.download-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #a56ee7, #7b2fbe);
+  color: white !important;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(165, 110, 231, 0.4);
+}
+
+.architecture-diagram {
+  background: #1e1e2e;
+  border: 1px solid #a56ee7;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.architecture-diagram p {
+  color: #c9a0ff;
+  text-align: center !important;
+}
+
+.architecture-diagram b {
+  color: #a56ee7;
+}
+
+.faq-item {
+  background: #2a2a3a;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin: 10px 0;
+  border-left: 3px solid #a56ee7;
+}
+
+.faq-item h4 {
+  color: #e0c0ff;
+  margin-bottom: 8px;
+}
+
+.faq-item p {
+  text-align: left;
+  padding: 3px 0;
+}
+
+  @font-face {
     font-family: "Demo" ;
     src: url('/fonts/BeautySleepDemoRegular.ttf')
 }

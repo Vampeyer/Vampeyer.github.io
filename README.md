@@ -1,48 +1,125 @@
-# Streampalv2
-- Free Streaming Search Engine Website called StreamPal which doesnt host any files directly on its site.
-- With a P2P Video Providing Service Included ontop of the search engine design!
-- We hope to make a more secure method of p2p streaming using ipfs gateway system along with a custom event source server to allow secure communication channel to browser clients and file providers without the need for ip address communications by using a custom event source server we can have all the communications proxied through it to reduce ip address of browser clients from being sent to file providers and by using ipfs and not direct urls we hope to cut down on alot of the frame injection exploits that would have been possible if we had not used the ipfs and require either ipfs CID v1.0 or the ipns CID locations instead of urls so urls are generated from the browser side to cut down on these potential exploits. again had we not done a system like this!
-- We also have a niffty file Provider tool Application programmed in nodeJS and using the Electron Module for graphical display to allow drag and drop of video files easily into the proper folder structures along with the easy auto upload to ipfs and publish function it has built into the application so it will help cut down on alot of clicks and drags and folder naming as it auto uploads all the Repositorys you create under it to the ipfs in there own individual folders and each with to there own ipns location so you can compartmentalize where files are to reduce space requirements for some public node access to host it! and decreases the response time it takes for the file to be available publicly by using the multi repository setup inside our application also generating a repository is as simple as filling out a text input box and pressing a button then selecting that repository from a dropdown so you will be actively working on that repository.
-- This File provider tool we are hoping to publicly relelase within the next month got a month of final testing and debugging any finale bugs before public release -3/23/2023 est time of release will be 4/23/23.
+# StreamPal
 
-# Current Features
-- Functioning Progressive Web App
-- Watch History
-- Bookmarks
-- Show all
-- Scroll layout like netflix to help reduce the need for multiple pages
-- All designed within a single html file not constantly loading a new site for each Tv show or Movies all contained within one Site which is StreamPal
-- Sandboxed Embedded Video Players
-- Non Sandboxed Embedded Video Players
-- Spiders and Scrapes Using public apis to gather additional video player server providers!
-- Tv Section is complete! besides the genre section
-- Search Bar is fully functionable and Complete! so you can search any movie that is in the TMDB.
-- Server Selector on the watch page along with episode and season selector for tv shows!
-- Movie Section is complete! beside the genre sections
+![CM-Badge-2](https://github.com/shatoshinakamoto/streampal/blob/main/assets/CM-Badge-2.png)
 
-# Coming Soon Features
-- Watch Later List aka Watch List incase you dont want to bookmark but might want to peep somethings out without cluttering your bookmarks!
-- Tv Genre Section
-- Movie Genre Section
-- And maybe a few other things also we include a Documentation page for anyone who wants to become a file provider without having to have a server using IPFS network but this service isnt complete
-- Once the Tools are completed like a script to help auto add to ipfs file folders and publish for you etc.. along with The File Structure Generator Tool which will help generate the Folder structures properly
-- Along with including URL list editor tool to help with providing URLS for the sources and eventually i imagine someone will take this strucuture design and automate the upload of files and storing of urls to be a URL provider
+StreamPal is a free streaming search engine and Progressive Web App (PWA) that aggregates video content from multiple third-party server providers. It does not host any files directly. StreamPal uses the TMDB API for movie and TV show metadata.
 
-#   Updates
-# 3/11/23
-- Currently have a working Electron Node JS Application for File providers to be able to provide through smee just finishing on touching it up and making it easier to use with some drag and drop functions before releasing along with some configuration options which is going to require me to redo some of it quite a bit of its coding actually so it will be coming out soon Also Another Project will be working on is the Cache Database Provider incase there node is not receiving smee msgs but they where cached by database provider the database provider will ensure the file providers files will be accessible! basically this just listens in on them keeps a db of there ping.json Structure each provider you have that can provide a file you post a array list of them to the smee ensuring the system stays running! probably gonna have to include file size checks to ensure files wont go over something like 120mbs or something like this!
-- if you want to peep the nodeJS application you can at the replit link here https://replit.com/@JohnsFriends/StreamPal-Browser-Tool-In-NodeJS?v=1 havent pushed the electron update to the replit yet but will soon once i finish up the final touches!
+## DBlockbuster P2P Network
 
-# Our Goals
-- We wish to decentralize video streaming of movies and tv shows along with making it as mobile friendly as netflix or plutotv or tubi but instead of using a app you can do it straight through the browser
-- We hope to be able to cut down loads of ads by sandboxing the embedded video players but sadly some servers detect sandbox so for those servers we recommend using the Brave browser
-- We hope you enjoy our site and as always we wish to remain as legal as possible which is why we don't directly host any content which is listed on our website and neither are we affiliated with the providers in anyway so we are not held liable for any content that may break any copyright infringments.
+StreamPal includes **DBlockbuster**, a decentralized peer-to-peer (P2P) movie and TV show streaming network. DBlockbuster allows volunteer content providers to serve video directly to viewers using WebRTC, with no centralized file hosting.
 
+### How It Works
 
-# Disclaimer
-- All Files and Content/Videos/Pictures displayed on the site is not directly hosted by or associated with StreamPal in any means or anyway so please be sure to reach out to each Individual File Providers server if you have any issues with a File or Content/Video/Picture that they may have posted!
-- This site is nothing more then a search engine as such just like any other search engines out there!
-- StreamPal and I the sole creator of it am not legally liable for any copyrighted materials or content that it may find and display on the site so therefore StreamPal or Github is NOT responsible for any of the material displayed on the https://john1234brown.github.io/streampalv2 Website!
-- If you have any issues with material that may be displayed please find out what server the content is displayed on and properly serve proper DMCA notices to those servers we do not host any files on any of our servers or Github's servers as that would be breaking TOS agreement with Github!
-- We do not and will not create any kind of censorship on our site or our search engine if there is a file available from a server it will display it if you have issues again please reach out to those servers we do not Condone or Advise the publishing of Copyrighted Material!
-- Although we advise how to publish and where to publish we trust the users will properly post legal content that does not infringe on any Copyrights!
+1. **Providers** run the [DBlockbuster Electron App](https://github.com/shatoshinakamoto/dblockbuster-electron-app) and may also run a gateway, STUN or TURN node
+2. In the browser, `dblockbuster-hub.js` connects to your gateways (built in plus any you add on the DBlockbuster page) and learns more gateways, STUN and TURN servers from them
+3. When you pick the DBlockbuster server for a title, Streampal asks every provider whether it has it
+4. If several have it you choose one (or let Streampal pick the best-rated); blocked and low-trust providers are skipped
+5. The file streams straight from the provider over a **WebRTC** data channel. A service worker answers the video element's range requests, so playback starts right away and seeking works. Every piece is checked against a SHA-256 hash.
+
+The built-in public STUN/TURN list is `public-ice-servers.json`, the same file the Electron app ships (`lib/public-ice-servers.json`); keep the two identical. If the network has not advertised working STUN/TURN nodes, Streampal checks that list, keeps the servers that answer, and uses them. If a direct connection fails it retries once through a relay, which has to be a volunteer node because there is no dependable free public TURN.
+
+Gateways must be `wss://` addresses when Streampal is served over HTTPS. Without a service worker (first visit) the file downloads fully before playing.
+
+### Key Technical Features
+
+- **WebRTC STUN/TURN** for NAT traversal (no port forwarding needed)
+- **Direct P2P connections** with automatic fallback to gateway relay
+- **RSA + JWT challenge-response** authentication
+- **SHA-256 file hashing** with tamper detection
+- **Merkle tree verification** for relay node integrity
+- **Provider reputation and trust scores** (success ratio, uptime, quality weighted)
+- **Cloudflare Tunnel** fallback for restrictive networks
+- **Custom ChunkData binary protocol** (1044-byte header frames)
+- **4 client types**: Requester, Provider, Broadcaster, Streamer
+
+### DBlockbuster Repositories
+
+| Repository | Description |
+|---|---|
+| [dblockbuster-electron-app](https://github.com/shatoshinakamoto/dblockbuster-electron-app) | Public Electron desktop app for content providers |
+| [dblockbuster-old-private](https://github.com/shatoshinakamoto/dblockbuster-old-private) | Private legacy WebSocket gateway, API, relay nodes and admin/moderation dashboard |
+| [dblockbuster-security](https://github.com/shatoshinakamoto/dblockbuster-security) | Private security library (`@dblockbuster/security`): tamper detection, Merkle verification, WebRTC/STUN/TURN hardening, content hashing, peer authentication, rate limiting, threat detection, session encryption |
+
+### Direction: Decentralized Network
+
+The long-term plan is a fully decentralized network. Beyond the WebSocket gateway, DBlockbuster supports WebRTC with STUN/TURN (built-in public servers are used as fallback), so no hosted servers are required for the network to work. Users can act as STUN, TURN, WebRTC or gateway nodes to help support the network. Gateways support federation, sharing their node registries and content indexes with each other for greater network resilience.
+
+## Features
+
+### Streaming & Playback
+- 7 server providers including DBlockbuster P2P
+- Persistent player: navigating away keeps playing in a floating mini player
+- Continue Watching carousel on the home page
+- Server selector on watch pages
+- Season and episode selectors for TV shows
+- Sandboxed and non-sandboxed embedded video players
+
+### DBlockbuster Dashboard
+- **Node Role Distribution**: visual breakdown of gateway, provider, STUN, TURN and relay nodes
+- **Content Catalog**: browse all content registered on the network with search/filter
+- **Provider Directory**: active providers with capabilities and block status
+- **Active Connections**: live P2P connection quality metrics (RTT, bytes, duration)
+- **Provider Trust Scores**: color-coded reputation scores based on delivery reliability
+- **Gateway Management**: add/remove gateways with live status probing
+
+### Watch Party
+- Create or join real-time watch parties
+- Synchronized playback across participants
+- Live chat during viewing
+
+### User Preferences
+- Quality preference (auto/720p/1080p/4k)
+- Preferred embed server
+- Autoplay and auto-continue toggles
+- Subtitle language
+- Light/dark theme
+- Export/import settings as JSON
+
+### PWA & Offline
+- Installable Progressive Web App with install prompt
+- Versioned service worker caching (network-first API, cache-first static, stale-while-revalidate images)
+- Offline indicator with connection status
+- Image cache limited to 200 entries
+
+### Content Management
+- Watch History and Bookmarks with import/export (Streampal format and Cinejoy-style auto-detect)
+- Netflix-style scroll layout
+- Full search via TMDB API
+- Keyboard shortcuts (press `?` for help)
+- Single-page application (no page reloads)
+
+### Moderation & Safety
+- Built-in Moderation page (blocked providers, hidden titles/keywords, report history)
+- Provider ban/report system
+- Provider reputation tracking with automatic low-trust warnings
+- All data stored locally
+
+### Testing & CI
+- 216 tests (Jest + jsdom) covering script.js, extras.js, dblockbuster-hub.js, p2p-network.js, pwabuilder-sw.js, preferences, reputation
+- GitHub Actions CI with Node 20 + 22 matrix
+
+## Becoming a Provider
+
+Visit the [Provider Documentation](docs/index.html) for a complete guide on:
+
+- Downloading and installing the DBlockbuster Electron App
+- Setting up your content directory structure
+- Configuring connection settings
+- Understanding the network architecture
+- Legal responsibilities and compliance
+
+## Disclaimer
+
+- StreamPal does not host, store, upload, or distribute any media content
+- All content is served by third-party server providers or volunteer P2P providers
+- StreamPal is not responsible for content served by any provider
+- Users are solely responsible for ensuring they comply with applicable copyright laws
+- This product uses the TMDB API but is not endorsed or certified by TMDB
+- If you have issues with content displayed, contact the respective server provider
+- For DMCA concerns, reports can be submitted through the DBlockbuster admin dashboard
+
+## License
+
+GPL v3
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K3K61ROI4I)

@@ -1,524 +1,1124 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-bs-theme="dark">
+<!-- // *8* Vampeyer Was here - 12 - 31 - 2026 -->
 <head>
   <meta charset="UTF-8">
   <meta name="keywords"
-    content="seo, search engine optimization, streaming, streampal, free movies and tv shows, decentralized movies, decentralized tv shows, constant service, p2p streaming coming soon" />
-  <title> StreamPal: Decentralized Movies & TV Shows! P2P Streaming Coming Soon!</title>
+    content="streaming, streampal, free movies, free tv shows, watch movies online, watch tv shows online, movie streaming, tv streaming, browse movies, browse shows">
+  <title>StreamPal - Free Movies &amp; TV Shows</title>
+
+
+
+
+    <script  src="script.js"> </script>
+<script src="./search-filter.js" ></script>
+
+
   <link rel="manifest" href="manifest.json">
+  <meta name="referrer" content="origin">
   <link rel="icon" type="image/x-icon" href="assets/logos/TabLogo.png">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://storage.googleapis.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://image.tmdb.org https://raw.githubusercontent.com; media-src 'self' blob: https:; connect-src 'self' https: wss: ws:; frame-src https://vidsrc.sh https://www.viduki.net https://autoembed.me https://cinesrc.st https://embedwave.cc https://vidcore.org https://www.youtube.com; upgrade-insecure-requests;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- KEEP THIS V so borders work properly on the Table! Under Search! --->
-  <!--<script src="jquery-3.6.3.min.js"></script>-->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="./style.css" rel="stylesheet">
-  <link rel="stylesheet" href="./styleanimation.css">
-  <script src="./script.js"></script>
-  <script src="./script2.js"></script><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-  <script>
-    kofiWidgetOverlay.draw('vampyr3', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#794bc4',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="style.css?v=2" rel="stylesheet">
 </head>
 
-<body class="body">
-  <div onclick="changeBorder()" id="logobutton" style="background-color: #363845;margin-bottom:0rem;">
-    <img id="logobutton" class="logoClass" src="./assets/logos/StreamPalLogo.png" alt="Stream Pal Top Logo">
-  </div>
-  <!-- 
-     FAQ TAB BEGIN////////////////////////////////////////////////////
-    
-    -->
+<body>
 
+  <!-- Skip to Content -->
+  <a href="#app" class="skip-to-content">Skip to content</a>
 
+  <!-- Navbar: horizontal on wide screens, vertical slide-out below 1200px -->
+  <nav id="navbar" class="navbar navbar-expand-xl sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img id="logo" class="nav-logo" src="assets/logos/StreamPalLogo.png" alt="StreamPal">
+      </a>
 
-
-
-  <!-- 
-     HOME TAB BEGIN////////////////////////////////////////////////////
-    
-    -->
-
-  <!--Beginning Of Home Tab --->
-  <!-- <div></div> -->
-  <!-- -->
-  <div id="tabs" class="mytabs">
-    <input type="radio" id="tabhome" name="mytabs" checked>
-    <label class="tagSelector" id="tabhomelabel" for="tabhome"><b>Home</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">Home</h2>
-      <div class="homeTop">
-        <h3 style="text-shadow: 2px black ; "> Instructions</h3>
-        <ul class="homeList" style="font-weight: 150; font-size: 125%;">
-          <li>
-            First select show in either Movies ,
-            T.V. Shows, Or Search
-          </li>
-          <li>
-            Second , navigate to the watch tab to view
-          </li>
-          <li>
-            Third , choose a server , episode , and season. Servers may vary.
-
-          </li>
-          <li>
-            Fourth , refresh site as needed to reset memory.
-          </li>
-          <li>
-            Fifth, Watch , repeat , enjoy.
-          </li>
-
-
-        </ul>
-
+      <div class="nav-actions order-xl-3">
+      <button id="search-btn" class="nav-icon-btn" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button id="settings-btn" class="nav-icon-btn" aria-label="Settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+        <button id="mobile-nav-btn" class="nav-icon-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#nav-menu" aria-controls="nav-menu" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
 
-      <div class="homeTabs">
-        <input type="radio" id="Bookmarks" name="homeTabs" checked>
-        <label for="Bookmarks"><b>Bookmarks</b></label>
-        <div class="homeTab">
-          <div id="homeBookmarksDiv" class="homeDiv1">
-            <h2 class="mainTitle2">Your Bookmarks</h2>
-            <span id="bookmarkContainerAll" class="bookmarkSpanClass" style="display: none">
-              <h3 class="homeH3T">Tv Shows</h3>
-              <div id="bookmarkContainer" class="containerofCardsHome">
-                <ul id="bookmarklist" class="cards">
-                </ul>
-              </div>
-              <h3 class="homeH3M">Movies</h3>
-              <div id="bookmarkMovieContainer" class="containerofCardsHome">
-                <ul id="moviebookmarklist" class="cards">
-                </ul>
-              </div>
-            </span>
-          </div>
+      <div class="offcanvas offcanvas-end order-xl-2" tabindex="-1" id="nav-menu" aria-labelledby="nav-menu-title">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title" id="nav-menu-title">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
-
-
-        <input type="radio" id="WatchHistory01" name="homeTabs">
-        <label for="WatchHistory01"><b>History</b></label>
-        <div class="homeTab">
-          <div id="homeWatchDiv" class="homeDiv01">
-            <h2 class="mainTitle2">Your History</h2>
-            <span id="watchHistory" class="watchHistorySpanClass" style="display: none">
-              <h3 class="homeH3T">Tv Shows</h3>
-              <div class="containerofCardsHome">
-                <ul id="tvHistorylist" class="cards">
-                </ul>
-              </div>
-              <h3 class="homeH3M">Movies</h3>
-              <div class="containerofCardsHome">
-                <ul id="movieHistorylist" class="cards">
-                </ul>
-              </div>
-            </span>
-          </div>
-        </div>
-
-
-      </div>
-
-
-
-    </div>
-    <!-- End Of Home Tab --->
-
-
-
-    <!-- Beginning of About Tab --->
-    <input type="radio" id="tababout" name="mytabs">
-    <label class="tagSelector" id="tababoutlabel" for="tababout"><b>FAQ</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">FAQ</h2>
-      <ul class="faqClass">
-        <li>
-          <h1>How do i become a file provider in this decentralized space?</h1>
-          <ul class="faqClass">
-            <li>Easy please head on over to the ipfs.tech website and get familiar with IPNS and how to publish to a
-              IPNS once you learn that then your next step will be to download there IPFS Desktop App and then head on
-              over to our ExamplePage!</li>
-            <li><a href="docs/example.html">Click me to head to the example page for more information!</a></li>
-            <li>You will be required to submit your IPNS CID to our website using our File Provider Submit Page!</li>
+        <div class="offcanvas-body">
+          <ul class="nav-links navbar-nav">
+            <li class="nav-item"><a href="#" class="nav-link active" data-page="home">Home</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="movies">Movies</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="shows">TV Shows</a></li>
+            <li class="nav-item"><a href="#" class="nav-link hidden" id="nav-watch" data-page="watch">Watch</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="mylist">My List</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="history">History</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="dblockbuster">DBlockbuster</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="settings">Settings</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="faq">FAQ</a></li>
           </ul>
-        </li>
-        <li>
-          <h1>Will i have to worry if my ip is exposed by being a file provider?</h1>
-          <ul class="faqClass">
-            <li>Well im assuming no since ipfs system runs off a CID style communication instead of a IP communication
-              and everything is relayed through there servers as to not risk client ips being accessed!</li>
-          </ul>
-        </li>
-        <li>
-          <h1>Why Decentralized Streaming?</h1>
-          <ul class="faqClass">
-            <li>Well are you tired of constant domain name changes and having to keep up with a new url for watching
-              your free movies and tv shows!</li>
-            <li>Decentralized Streaming offers the chance to solve all of these along with cutting down on Files being
-              removed or took down by a moderated file host provider.</li>
-            <li>When you select what movie you want to watch it will loop through all the known File providers and try
-              and find all the ones which contain the movie you are trying to watch and then finds the one with the best
-              ping rate and starts playing it in your browser!</li>
-            <li>And we auto remove any Unresponsive File providers and readd them to the public list as soon as they are
-              responding again!</li>
-            <li>Our website or anyone elses website may use this public list to stream urls or files from it!</li>
-          </ul>
-        </li>
-        <li>
-          <h1>Question 4?</h1>
-          <ul class="faqClass">
-            <li>Answer 4!</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-    <!-- End of FAQ Tab --->
-    <!-- 
-     GENRES TAB BEGIN////////////////////////////////////////////////////
-    
-    -->
-
-    <!-- Beginning of Genre Tab-->
-    <input type="radio" id="tabchannels" name="mytabs">
-    <label class="tagSelector" for="tabchannels" id="tabchannelslabel"><b>Channels</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">Channels</h2>
-      <!--   -->
-      <section>
-        <h2 class="mainTitleseasons">- Page in Beta - </h2>
-        <ul id="listofrecommended" class="cards">
-        </ul>
-      </section>
-
-      <section id="suggestedcontainer" class="containerofCards2">
-        <h2 class="mainTitleseasons">Similar</h2>
-        <ul id="listofsuggested" class="cards">
-        </ul>
-      </section>
-      <!-- no div -->
-    </div>
-    <!-- End of Genre Tab-->
-    <!-- 
-    MOVIES TAB BEGIN////////////////////////////////////////////////////
-    
-    -->
-    <!-- Beginning of Movies Tab --->
-    <input type="radio" id="tabmovies" name="mytabs">
-    <label class="tagSelector" for="tabmovies" id="tabmovieslabel"><b>Movies</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">Movies</h2>
-      <div class="tabcontainer" id="MovieListContainer">
-
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv2">
-            <h3 class="cardContainerh3">Most Popular</h3>
-            <p><input type="checkbox" id="MostPopularMoviesMinimize" onclick="minimize(20, this)"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="MostPopularMoviesshowAll" onclick="tvshowAll(21, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-
-
-
-
-
-
-          <div onclick="changeBorder2()" class="containerofCards">
-            <ul id="popularmovielist" class="cards">
-
-            </ul>
-          </div>
         </div>
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv02">
-            <h3 class="cardContainerh3">Top IMDB</h3>
-            <p><input type="checkbox" id="IMDBTopMoviesMinimize" onclick="minimize(21, this)"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="IMDBTopMoviesshowAll" onclick="tvshowAll(20, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-          <div onclick="changeBorder3()" class="containerofCards">
-            <ul id="IMDBTopmovielist" class="cards">
-            </ul>
-          </div>
-        </div>
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv2">
-            <h3 class="cardContainerh3">Newest</h3>
-            <p><input type="checkbox" id="NewestMoviesMinimize" onclick="minimize(22, this)"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="NewestMoviesshowAll" onclick="tvshowAll(22, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-          <div class="containerofCards">
-            <ul onclick="changeBorder4()" id="newestmovielist" class="cards">
-              <li id="movieLisst"></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv02">
-            <h3 class="cardContainerh3">Stoner Collection</h3>
-            <p><input type="checkbox" id="StonerMoviesMinimize" onclick="minimize(23, this)"></input></p>
-            <p tag="c">Minimize</p>
-          </div>
-          <div class="containerofCards">
-            <ul onclick="changeBorder5()" id="stonermovielist" class="cards">
-            </ul>
-          </div>
-        </div>
-      </div>
-
-
-
-    </div>
-    <!-- End of Movies Tab --
-    --------------------------------------------->
-
-
-    <!-- Tv Shows --->
-    <!-- 
-     TV SHOWS   54TAB BEGIN////////////////////////////////////////////////////
-    
-    -->
-
-    <input type="radio" id="tabtvshows" name="mytabs">
-    <label class="tagSelector" for="tabtvshows" id="tabtvlabel"><b>TV Shows</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">TV Shows</h2>
-      <div class="tabcontainer" id="TVListContainer">
-        <!-- Most Popular Container Beginning --->
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv2">
-            <h3 class="cardContainerh3">Most Popular</h3>
-            <p><input type="checkbox" id="MostPopularTVMinimize"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="MostPopularTVshowAll" onclick="tvshowAll(3, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-          <!-- The Actual container list below that gets objects filled into it is the populartvlist ul object below V--->
-          <div class="containerofCards">
-            <ul onclick="changeBorder6()" id="populartvlist" class="cards">
-            </ul>
-          </div>
-        </div>
-        <!--- Most Popular Container End --->
-
-
-
-        <!--- Top IMDB Container! --->
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv02">
-            <h3 class="cardContainerh3">Top IMDB</h3>
-            <p><input type="checkbox" id="IMDBTopTVMinimize"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="IMDBTopTVshowAll" onclick="tvshowAll(1, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-          <div class="containerofCards">
-            <ul onclick="changeBorder7()" id="IMDBToptvlist" class="cards">
-            </ul>
-          </div>
-        </div>
-
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv2">
-            <h3 class="cardContainerh3">Newest</h3>
-            <p><input type="checkbox" id="NewestTVMinimize"></input></p>
-            <p tag="c">Minimize</p>
-            <p><input type="checkbox" id="NewestTVshowAll" onclick="tvshowAll(2, this)"></input></p>
-            <p tag="c">Show All</p>
-          </div>
-          <div class="containerofCards">
-            <ul onclick="changeBorder8()" id="newesttvlist" class="cards">
-            </ul>
-          </div>
-        </div>
-
-        <div class="cardContainerDiv1">
-          <div class="cardContainerDiv02">
-            <h3 class="cardContainerh3">Stoner Flixs</h3>
-            <p><input type="checkbox" id="StonerTVMinimize" style="padding-bottom:0rem;"></input></p>
-            <p tag="c">Minimize</p>
-          </div>
-          <div class="containerofCards">
-            <ul onclick="changeBorder9()" id="stonertvlist" class="cards">
-            </ul>
-          </div>
-        </div>
-
-
       </div>
     </div>
 
-    <!--- End of TV Shows Tab --->
-    <!-- 
-    BEGIN////////////////////////////////////////////////////
-    
-    -->
-
-    <!-- Beginning of The Search Tab -->
-    <input type="radio" id="tabsearch" name="mytabs">
-    <label class="tagSelector" for="tabsearch" id="tabsearchlabel"><b>Search</b></label>
-    <div class="tab">
-      <h2 class="mainTitle">Search For A Movie or TV Show</h2>
-      <div name="SearchContainer" class="containerofCards2">
-        <h1 class="mainTitleseasons">Search</h1>
-        <div class="cards5">
-          <input type="search" id="searchbox"></input>
-        </div>
-
+    <!-- Settings Dropdown -->
+    <div id="settings-dropdown">
+      <h3>Server</h3>
+      <div class="server-radios">
+        <label><input type="radio" name="server-select" value="0" checked> VidSrc</label>
+        <label><input type="radio" name="server-select" value="1"> EmbedWave</label>
+        <label><input type="radio" name="server-select" value="2"> VidCore</label>
+        <label><input type="radio" name="server-select" value="3"> AutoEmbed</label>
+        <label><input type="radio" name="server-select" value="4"> Viduki</label>
+        <label><input type="radio" name="server-select" value="5"> CineSrc</label>
+        <label><input type="radio" name="server-select" value="6"> DBlockbuster P2P</label>
+        <label><input type="radio" name="server-select" value="7"> DBlockbuster STUN</label>
+        <label><input type="radio" name="server-select" value="8"> DBlockbuster TURN</label>
       </div>
-
-      <div class="containerofCards">
-        <ul id="searchlist" class="cards">
-        </ul>
+      <div class="settings-divider"></div>
+      <h3>Playback</h3>
+      <div class="settings-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="auto-continue-toggle" checked>
+          <span class="toggle-slider"></span>
+          Auto-continue where you left off
+        </label>
       </div>
-
-      <div name="pagescontainer" class="containerofCards2">
-        <h1 class="mainTitleseasons">Pages</h1>
-        <div id="pagelist" name="pageslist" class="cards2">
-        </div>
+      <div class="settings-divider"></div>
+      <h3>Blocked Providers</h3>
+      <div id="blocked-providers-list">
+        <div class="blocked-empty">No blocked providers</div>
       </div>
+      <div class="settings-divider"></div>
+      <h3>Lists &amp; Moderation</h3>
+      <a href="#/moderation" class="settings-link">Moderation page</a>
+      <a href="#/mylist" class="settings-link">Import / export lists</a>
     </div>
-    <!-- END of The Search Tab -->
+  </nav>
 
-
-
-    <!-- Beginning of The Watch Tab -->
-    <input type="radio" id="tabwatch" name="mytabs">
-    <label class="tagSelector" for="tabwatch" id="tabwatchlabel"><b>Watch</b></label>
-
-
-    <div class="tab">
-      <h2 class="mainTitle">Watch <img src="assets/bookmark.png" id="bookmarkButton" class="watchBookmarkButton"
-          onclick=" bookmark()">
-      </h2>
-      <p class="footerClass">If the video is not found below please try another server from further down below!</p>
-      <!-- mkv These will be how we will display video files provided by our decentralized setup!
-        <video width="320" height="240" controls src="assets/animation.mkv"></video>
-        <-- mp4
-        <video width="320" height="240" controls>
-          <source src="assets/animation.mp4" type="video/mp4" />
-        </video> -->
-      <div id="watchMovieContainer">
-        <iframe id="watchMoviePlayer" class="videoplayer" width="90%" height="800px" src="" frameborder="0"
-          allowfullscreen allow="encrypted-media; media; autoplay" style="display: none;"></iframe>
-        <!-- <video style="display:none;" id="watchMoviePlayer" class="videoplayer" width="90%" height="auto" controls></video> -->
-      </div>
-      <div id="watchTvContainer">
-        <!-- <video style="display:none;" id="StreamPalTvPlayer"class="videoplayer" width="90%" height="auto" controls src="https://bafybeigkquelobekppzd4zncyi7ejbyemzdfwth42a3lxyaeirjcwwxmsq.ipfs.dweb.link/movies/jung_e2023/hd/1.mp4"></video> -->
-        <!-- src="https://databasegdriveplayer.xyz/player.php?type=series&imdb=tt14489308&season=1&episode=3"-->
-        <iframe
-          id="watchTvPlayer" class="videoplayer" scrolling="no" width="90%" height="980px" src="" frameborder="0"
-          allowfullscreen allow="encrypted-media; media; autoplay"></iframe>
-      </div>
-
-
-      <div id="detailpage">
-        <div id="servercontainer" class="containerofCards2">
-          <h2 class="mainTitleseasons">Servers Ad Free and Sandboxed</h2>
-          <ul id="ServersList" class="cards2">
-            <li name="server" class="card2" onclick="updateServer(1)">1</li>
-            <li name="server" class="card2" onclick="updateServer(2)">2</li>
-            <li name="server" class="card2" onclick="updateServer(3)">3</li>
-          </ul>
-        </div>
-        <div id="servercontainerWithAds" class="containerofCards2">
-          <h2 class="mainTitleseasons">Servers With Ads And Popups Adblocker Required</h2>
-          <ul id="adServersList" class="cards2">
-            <li name="server" class="card2" onclick="updateServer(4)">4</li>
-            <li name="server" class="card2" onclick="updateServer(5)">5</li>
-            <li name="server" class="card2" onclick="updateServer(6)">6</li>
-          </ul>
-        </div>
-
-        <!-- This will be our Internal File selection system from the decentralized system we create!
-        View from a video file contained in the public db which we will have a node option if someone wants to become a submission node for files! aka A Db provider with a api hoster! they host our public api service and just post and submit there db location on the ipfs network which they keep up with and etc..  we create a selection option per ipfs node provider! incase one goes down also we will have a internal fetch check if it cant ping the node it wont display it so it will keep from having no connection but cant entirely stop it ya know! lol
-        
-        <div id="filecontainer" class="seasonlist" style="display:none">
-          <h2 class="mainTitleseasons">File Selector</h2>
-          <div id="filelist" class="seasonnumbers">
-            <div class="seasonobj">File 1</div>
-            <div class="seasonobj">File 2</div>
-            <div class="seasonobj">File 3</div>
-            <div class="seasonobj">File 4</div>
-          </div>
-        </div>
-        <div id="urlcontainer" class="seasonlist" style="display:none">
-          <h2 class="mainTitleseasons">Url Selector</h2>
-          <div id="urllist" class="seasonnumbers">
-            <div class="seasonobj">Url 1</div>
-            <div class="seasonobj">Url 2</div>
-            <div class="seasonobj">Url 3</div>
-            <div class="seasonobj">Url 4</div>
-          </div>
-        </div>
-        -->
-        <div id="seasoncontainer" class="containerofCards2">
-          <h2 class="mainTitleseasons">Seasons</h2>
-          <ul id="listofseasons" class="cards2">
-            <div class="card2">Season 1</div>
-          </ul>
-        </div>
-
-        <div id="episodecontainer" class="containerofCards2">
-          <h2 class="mainTitleseasons">Episodes</h2>
-          <div id="listofepisodes" class="cards2">
-            <div data-tag='checked' class="card2">Episode 1</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="recommendedcontainer" class="containerofCards2">
-
-      </div>
-
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <div class="search-header">
+      <input type="search" id="search-input" placeholder="Search for movies, TV shows..." autocomplete="off">
+      <button id="search-close" class="nav-icon-btn" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <!-- END of The Watch Tab -->
-
+    <div id="search-results" class="content-grid"></div>
   </div>
 
-  <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-<script>
-  kofiWidgetOverlay.draw('vampyr3', {
-    'type': 'floating-chat',
-    'floating-chat.donateButton.text': 'Support me',
-    'floating-chat.donateButton.background-color': '#794bc4',
-    'floating-chat.donateButton.text-color': '#fff'
-  });
-</script>
+  <!-- PWA Install Banner -->
+  <div id="pwa-install-banner" class="pwa-install-banner">
+    <span class="pwa-install-text">Install Streampal for a better experience</span>
+    <button id="pwa-install-btn" class="pwa-install-action">Install</button>
+    <button id="pwa-install-dismiss" class="pwa-install-close" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="app" role="main">
+
+    <!-- Home Page -->
+    <section data-page="home" class="active">
+      <div id="hero-banner">
+        <div class="hero-content">
+          <h1 class="hero-title"></h1>
+          <p class="hero-overview"></p>
+          <div class="hero-buttons">
+            <button class="btn-play">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Play
+            </button>
+            <button class="btn-mylist">+ My List</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="carousel-continue" class="carousel-section hidden">
+        <h2>Continue Watching</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-trending" class="carousel-section">
+        <h2>Trending Now</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-popular-movies" class="carousel-section">
+        <h2>Popular Movies</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-popular-tv" class="carousel-section">
+        <h2>Popular TV Shows</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-top-rated" class="carousel-section">
+        <h2>Top Rated Movies</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-top-rated-tv" class="carousel-section">
+        <h2>Top Rated TV Shows</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-upcoming" class="carousel-section">
+        <h2>Upcoming Movies</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="carousel-recommended" class="carousel-section hidden">
+        <h2>Recommended For You</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movies Page -->
+    <section data-page="movies">
+      <div class="page-header">
+        <h1>Movies</h1>
+      </div>
+      <div class="filter-bar">
+        <select id="movie-genre-filter"><option value="">All Genres</option></select>
+        <select id="movie-year-filter"><option value="">All Years</option></select>
+        <select id="movie-sort-filter">
+          <option value="popularity.desc">Popular</option>
+          <option value="vote_average.desc">Top Rated</option>
+          <option value="primary_release_date.desc">Newest</option>
+          <option value="revenue.desc">Highest Revenue</option>
+        </select>
+      </div>
+      <div id="movies-grid" class="content-grid"></div>
+      <button id="movies-load-more" class="load-more-btn">Load More</button>
+    </section>
+
+    <!-- TV Shows Page -->
+    <section data-page="shows">
+      <div class="page-header">
+        <h1>TV Shows</h1>
+      </div>
+      <div class="filter-bar">
+        <select id="show-genre-filter"><option value="">All Genres</option></select>
+        <select id="show-year-filter"><option value="">All Years</option></select>
+        <select id="show-sort-filter">
+          <option value="popularity.desc">Popular</option>
+          <option value="vote_average.desc">Top Rated</option>
+          <option value="first_air_date.desc">Newest</option>
+        </select>
+      </div>
+      <div id="shows-grid" class="content-grid"></div>
+      <button id="shows-load-more" class="load-more-btn">Load More</button>
+    </section>
+
+    <!-- My List Page -->
+    <section data-page="mylist">
+      <div class="page-header">
+        <h1>My List</h1>
+      </div>
+      <div id="mylist-empty" class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <p>Your list is empty.</p>
+        <p class="empty-sub">Browse movies and shows to add them here.</p>
+      </div>
+      <div id="mylist-grid" class="content-grid hidden"></div>
+    </section>
+
+    <!-- Detail Page -->
+    <section data-page="detail">
+      <div id="detail-backdrop"></div>
+      <div id="detail-content">
+        <img id="detail-poster" src="" alt="">
+        <div id="detail-info">
+          <h1 id="detail-title"></h1>
+          <div id="detail-meta"></div>
+          <div id="detail-genres"></div>
+          <div class="detail-buttons">
+            <button id="detail-play-btn" class="btn-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Play
+            </button>
+            <button id="detail-bookmark-btn" class="btn-mylist">+ My List</button>
+            <button id="detail-share-btn" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
+            </button>
+            <button id="detail-report-btn" class="btn-outline">Report</button>
+          </div>
+          <p id="detail-overview"></p>
+          <div id="detail-additional"></div>
+        </div>
+      </div>
+
+      <div id="detail-cast">
+        <h2>Cast</h2>
+        <div class="cast-track"></div>
+      </div>
+
+      <div id="detail-trailers" class="hidden">
+        <h2>Trailers</h2>
+        <div class="trailer-track"></div>
+      </div>
+
+      <div id="detail-recommendations" class="carousel-section">
+        <h2>You Might Also Like</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watch Page -->
+    <section data-page="watch">
+      <div id="player-slot" class="player-slot"><div id="player-slot-box"></div></div>
+      <div id="watch-controls">
+        <div id="server-selector"></div>
+        <div id="season-selector" class="hidden"></div>
+        <div id="episode-selector" class="hidden"></div>
+      </div>
+      <div id="player-controls-bar" class="player-controls-bar">
+        <div class="pcb-left">
+          <button id="theater-mode-btn" class="pcb-btn" title="Theater mode (T)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          </button>
+          <button id="mini-player-btn" class="pcb-btn" title="Mini player (I)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><rect x="11" y="11" width="10" height="10" rx="1"/></svg>
+          </button>
+          <button id="pip-btn" class="pcb-btn" title="Picture-in-picture (P)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="10" width="8" height="6" rx="1"/></svg>
+          </button>
+        </div>
+        <div class="pcb-center">
+          <span id="stream-health" class="stream-health health-good">Excellent</span>
+        </div>
+        <div class="pcb-right">
+          <button id="download-btn" class="pcb-btn" title="Record stream for download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <span id="download-progress" class="download-progress hidden"></span>
+          <div class="subtitle-control">
+            <button id="subtitle-btn" class="pcb-btn" title="Subtitles">
+              <span id="subtitle-label">CC</span>
+            </button>
+            <div id="subtitle-menu" class="subtitle-menu hidden"></div>
+          </div>
+          <div class="speed-control">
+            <button id="speed-btn" class="pcb-btn" title="Playback speed (S)">
+              <span id="speed-display">1x</span>
+            </button>
+            <div id="speed-menu" class="speed-menu hidden">
+              <button class="speed-option" data-speed="0.5">0.5x</button>
+              <button class="speed-option" data-speed="0.75">0.75x</button>
+              <button class="speed-option active" data-speed="1">1x</button>
+              <button class="speed-option" data-speed="1.25">1.25x</button>
+              <button class="speed-option" data-speed="1.5">1.5x</button>
+              <button class="speed-option" data-speed="2">2x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="watch-party-panel" class="watch-party-panel"></div>
+      <div id="wp-chat-container" class="wp-chat-container hidden">
+        <div class="wp-chat-header">
+          <span class="wp-chat-title">Party Chat</span>
+          <span id="wp-chat-peers" class="wp-chat-peers">0 watching</span>
+          <button id="wp-chat-toggle" class="wp-chat-toggle" title="Minimize chat">&#x25BC;</button>
+        </div>
+        <div id="wp-chat-messages" class="wp-chat-messages"></div>
+        <div class="wp-chat-input-row">
+          <input type="text" id="wp-chat-input" class="wp-chat-input" placeholder="Say something..." maxlength="300" autocomplete="off">
+          <button id="wp-chat-send" class="btn-play wp-chat-send">Send</button>
+        </div>
+      </div>
+      <div id="watch-share-bar">
+        <button id="watch-share-btn" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share this
+        </button>
+      </div>
+      <div id="watch-info"></div>
+      <div id="watch-recommendations" class="carousel-section">
+        <h2>Recommendations</h2>
+        <div class="carousel-wrapper">
+          <button class="scroll-btn scroll-left" aria-label="Scroll left">&lsaquo;</button>
+          <div class="carousel-track"></div>
+          <button class="scroll-btn scroll-right" aria-label="Scroll right">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moderation Page -->
+    <section data-page="moderation">
+      <div class="page-header">
+        <h1>Moderation</h1>
+        <p class="mod-sub">Everything here is stored only in this browser. Blocking, hiding and report history never leave your device unless a report is sent to the DBlockbuster network.</p>
+      </div>
+      <div id="moderation-body" class="mod-body"></div>
+    </section>
+
+    <!-- History Page -->
+    <section data-page="history">
+      <div class="page-header">
+        <h1>Watch History</h1>
+        <button id="clear-history-btn" class="btn-outline">Clear History</button>
+      </div>
+      <div id="history-empty" class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <p>No watch history yet.</p>
+        <p class="empty-sub">Movies and shows you watch will appear here.</p>
+      </div>
+      <div id="history-grid" class="content-grid hidden"></div>
+    </section>
+
+    <!-- DBlockbuster Page -->
+    <section data-page="dblockbuster">
+      <div class="page-header">
+        <h1>DBlockbuster P2P Network</h1>
+      </div>
+
+      <div class="dblockbuster-hero">
+        <div class="db-hero-content">
+          <p class="db-tagline">Decentralized peer-to-peer movie &amp; TV streaming powered by WebRTC</p>
+          <div class="db-status-bar">
+            <div class="db-status-indicator">
+              <span id="db-status-dot" class="status-dot offline"></span>
+              <span id="db-status-text">Disconnected</span>
+              <span id="db-ice-mode" class="db-ice-mode" style="display:none"></span>
+            </div>
+            <button id="db-connect-btn" class="btn-play db-connect-btn">Connect to Network</button>
+          </div>
+          <div id="db-network-stats" class="db-network-stats hidden">
+            <div class="db-stat">
+              <span class="db-stat-value" id="db-providers-count">0</span>
+              <span class="db-stat-label">Providers Online</span>
+            </div>
+            <div class="db-stat">
+              <span class="db-stat-value" id="db-content-count">0</span>
+              <span class="db-stat-label">Available Titles</span>
+            </div>
+            <div class="db-stat">
+              <span class="db-stat-value" id="db-viewers-count">0</span>
+              <span class="db-stat-label">Active Viewers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>How It Works</h2>
+        <div class="db-cards">
+          <div class="db-card">
+            <div class="db-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>1. Providers Share</h3>
+            <p>Volunteer providers run the DBlockbuster desktop app, which scans their local video library and connects to the network.</p>
+          </div>
+          <div class="db-card">
+            <div class="db-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </div>
+            <h3>2. Viewers Watch</h3>
+            <p>Select a DBlockbuster server on StreamPal. The gateway matches you with a provider who has the content.</p>
+          </div>
+          <div class="db-card">
+            <div class="db-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>3. Stream Connects</h3>
+            <p>Video flows via your chosen connection mode &mdash; direct P2P, STUN-assisted, or TURN relay &mdash; using WebRTC data channels.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Connection Modes</h2>
+        <div class="db-modes">
+          <div class="db-mode-card">
+            <div class="db-mode-badge">Server 7</div>
+            <h3>DBlockbuster P2P</h3>
+            <p class="db-mode-desc">Direct peer-to-peer connection between you and the provider. The fastest and most private option &mdash; no intermediary servers touch your video data.</p>
+            <ul class="db-mode-traits">
+              <li>Lowest latency</li>
+              <li>Best for open networks</li>
+              <li>May not work behind strict NAT</li>
+            </ul>
+          </div>
+          <div class="db-mode-card">
+            <div class="db-mode-badge stun">Server 8</div>
+            <h3>DBlockbuster STUN</h3>
+            <p class="db-mode-desc">Uses public STUN servers (Google) to discover your public IP and punch through NAT. The connection is still direct once established.</p>
+            <ul class="db-mode-traits">
+              <li>Works behind most NATs</li>
+              <li>Still a direct connection</li>
+              <li>Fails on symmetric NAT</li>
+            </ul>
+          </div>
+          <div class="db-mode-card">
+            <div class="db-mode-badge turn">Server 9</div>
+            <h3>DBlockbuster TURN</h3>
+            <p class="db-mode-desc">Relays all media through a TURN server when direct connections are impossible. Works everywhere but adds a hop.</p>
+            <ul class="db-mode-traits">
+              <li>Works behind any NAT/firewall</li>
+              <li>Most reliable connection</li>
+              <li>Higher latency (relayed)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Architecture</h2>
+        <div class="db-architecture">
+          <div class="db-arch-item">
+            <h3>Gateway Server</h3>
+            <p>Coordinates connections between providers and viewers. Handles authentication, content discovery, and WebRTC signaling via WebSocket.</p>
+          </div>
+          <div class="db-arch-item">
+            <h3>Provider Nodes</h3>
+            <p>Desktop Electron apps that serve content. Each provider registers with the gateway and announces available content with SHA-256 file hashes.</p>
+          </div>
+          <div class="db-arch-item">
+            <h3>Relay Nodes</h3>
+            <p>Optional intermediary nodes that can redistribute content across the network, verified by Merkle tree hash chains for integrity.</p>
+          </div>
+          <div class="db-arch-item">
+            <h3>STUN Servers</h3>
+            <p>Public STUN servers (e.g. Google) discover your external IP and port, enabling direct connections through NAT without manual port forwarding.</p>
+          </div>
+          <div class="db-arch-item">
+            <h3>TURN Servers</h3>
+            <p>Relay servers that forward media when direct and STUN connections fail (symmetric NAT, restrictive firewalls). Guarantees connectivity at the cost of an extra hop.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Become a Provider</h2>
+        <div class="db-provider-cta">
+          <p>Help power the decentralized network by running the DBlockbuster provider app on your computer.</p>
+          <div class="db-cta-buttons">
+            <a href="https://github.com/Shatoshinakamoto/Streampal" class="btn-play">Provider Documentation</a>
+            <a href="https://github.com/shatoshinakamoto/dblockbuster-electron-app" class="btn-outline" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Optional Volunteer Gateways</h2>
+        <p class="db-hint">No central gateway is required &mdash; Streampal automatically discovers DBlockbuster providers and STUN/TURN nodes via WebTorrent trackers and libp2p. You can also add optional peer-run <code>wss://</code> volunteer gateways here.</p>
+        <ul id="db-gateway-list" class="db-gateway-list"></ul>
+        <form id="db-gateway-form" class="db-gateway-form">
+          <input type="text" id="db-gateway-input" class="p2p-search-input" placeholder="wss://volunteer-gateway.example.com" autocomplete="off">
+          <button type="submit" class="btn-play">Add gateway</button>
+        </form>
+        <p id="db-gateway-msg" class="db-hint" role="status"></p>
+      </div>
+
+      <div class="db-section">
+        <h2>Live Network Status</h2>
+        <p class="db-hint">Real-time decentralized P2P network status (trackers, libp2p, volunteer STUN/TURN/gateways). Refreshes every 15 seconds while this page is open.</p>
+        <div id="db-live-status" class="db-live-status">
+          <div class="db-live-grid">
+            <div class="db-live-card">
+              <span class="db-live-label">Gateway</span>
+              <span class="db-live-value" id="ls-gateway-state">
+                <span class="ls-dot offline"></span> Checking...
+              </span>
+            </div>
+            <div class="db-live-card">
+              <span class="db-live-label">Uptime</span>
+              <span class="db-live-value" id="ls-uptime">&mdash;</span>
+            </div>
+            <div class="db-live-card">
+              <span class="db-live-label">Connected Nodes</span>
+              <span class="db-live-value" id="ls-nodes">&mdash;</span>
+            </div>
+            <div class="db-live-card">
+              <span class="db-live-label">Active Streams</span>
+              <span class="db-live-value" id="ls-streams">&mdash;</span>
+            </div>
+            <div class="db-live-card">
+              <span class="db-live-label">Providers</span>
+              <span class="db-live-value" id="ls-providers">&mdash;</span>
+            </div>
+            <div class="db-live-card">
+              <span class="db-live-label">Viewers</span>
+              <span class="db-live-value" id="ls-viewers">&mdash;</span>
+            </div>
+          </div>
+          <div class="db-live-row">
+            <div class="db-live-card wide">
+              <span class="db-live-label">Security</span>
+              <div class="db-live-security">
+                <span id="ls-security-status">
+                  <span class="ls-dot offline"></span> Unknown
+                </span>
+                <span id="ls-audit-entries" class="ls-secondary">&mdash;</span>
+              </div>
+            </div>
+            <div class="db-live-card wide">
+              <span class="db-live-label">Connection Log</span>
+              <div id="ls-connection-log" class="ls-connection-log">
+                <span class="ls-secondary">No events yet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Node Role Distribution</h2>
+        <p class="db-hint">Breakdown of active node types across all connected gateways.</p>
+        <div id="db-node-roles" class="db-node-roles">
+          <div class="db-role-bars" id="db-role-bars"></div>
+          <div class="db-role-grid" id="db-role-grid">
+            <div class="db-role-card"><span class="db-role-icon" style="background:#7c3aed"></span><span class="db-role-name">Gateways</span><span class="db-role-count" id="db-role-gateway">0</span></div>
+            <div class="db-role-card"><span class="db-role-icon" style="background:#3fb950"></span><span class="db-role-name">Providers</span><span class="db-role-count" id="db-role-provider">0</span></div>
+            <div class="db-role-card"><span class="db-role-icon" style="background:#58a6ff"></span><span class="db-role-name">STUN</span><span class="db-role-count" id="db-role-stun">0</span></div>
+            <div class="db-role-card"><span class="db-role-icon" style="background:#f0883e"></span><span class="db-role-name">TURN</span><span class="db-role-count" id="db-role-turn">0</span></div>
+            <div class="db-role-card"><span class="db-role-icon" style="background:#8b949e"></span><span class="db-role-name">Relay</span><span class="db-role-count" id="db-role-relay">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Content Catalog</h2>
+        <p class="db-hint">Browse all content registered on the network. Data is fetched from the gateway API.</p>
+        <div class="p2p-search-bar">
+          <input type="text" id="db-catalog-search" class="p2p-search-input" placeholder="Filter catalog by title or ID..." autocomplete="off">
+        </div>
+        <div id="db-catalog-grid" class="db-catalog-grid">
+          <div class="rp-empty">Connect to a gateway to browse the catalog</div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Search P2P Network</h2>
+        <div class="p2p-search-bar">
+          <input type="text" id="p2p-search-input" class="p2p-search-input" placeholder="Search for titles on the P2P network..." autocomplete="off">
+        </div>
+        <div id="p2p-search-results" class="p2p-search-results hidden"></div>
+      </div>
+
+      <div class="db-section">
+        <h2>Provider Directory</h2>
+        <p class="db-hint">Active providers on the network with their content and connection status.</p>
+        <div id="db-provider-directory" class="db-provider-directory">
+          <div class="rp-empty">Connect to a gateway to see providers</div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Active Connections</h2>
+        <p class="db-hint">Live peer-to-peer connections with quality metrics.</p>
+        <div id="db-active-connections" class="db-active-connections">
+          <div class="rp-empty">No active peer connections</div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Provider Trust Scores</h2>
+        <p class="db-hint">Reputation scores based on delivery success, uptime consistency, and quality. <span class="trust-legend"><span class="trust-dot trust-high"></span>&gt;70 <span class="trust-dot trust-medium"></span>40-70 <span class="trust-dot trust-low"></span>&lt;40</span></p>
+        <div id="db-trust-scores" class="db-trust-scores">
+          <div class="rp-empty">No provider reputation data yet. Watch content to build trust scores.</div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Recent Providers</h2>
+        <div id="recent-providers-list" class="recent-providers-list">
+          <div class="rp-empty">No recent providers</div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Viewing Statistics</h2>
+        <div id="viewing-stats" class="viewing-stats">
+          <div class="vs-stats-grid">
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">Total Watched</span>
+              <span class="vs-stat-value" id="vs-total-watched">0</span>
+            </div>
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">Movies</span>
+              <span class="vs-stat-value" id="vs-movies">0</span>
+            </div>
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">TV Shows</span>
+              <span class="vs-stat-value" id="vs-tv">0</span>
+            </div>
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">P2P Data</span>
+              <span class="vs-stat-value" id="vs-bandwidth">0 B</span>
+            </div>
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">Rated</span>
+              <span class="vs-stat-value" id="vs-rated">0</span>
+            </div>
+            <div class="vs-stat-card">
+              <span class="vs-stat-label">This Week</span>
+              <span class="vs-stat-value" id="vs-week">0</span>
+            </div>
+          </div>
+          <h3>Activity by Day</h3>
+          <div id="vs-day-chart" class="vs-day-chart"></div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Your Network Stats</h2>
+        <div id="network-dashboard" class="network-dashboard">
+          <div class="nd-stats-grid">
+            <div class="nd-stat-card">
+              <span class="nd-stat-label">Total Data Received</span>
+              <span class="nd-stat-value" id="nd-total-data">0 B</span>
+            </div>
+            <div class="nd-stat-card">
+              <span class="nd-stat-label">Today's Usage</span>
+              <span class="nd-stat-value" id="nd-today-data">0 B</span>
+            </div>
+            <div class="nd-stat-card">
+              <span class="nd-stat-label">Providers Rated</span>
+              <span class="nd-stat-value" id="nd-providers-rated">0</span>
+            </div>
+            <div class="nd-stat-card">
+              <span class="nd-stat-label">Positive Rate</span>
+              <span class="nd-stat-value" id="nd-positive-rate">N/A</span>
+            </div>
+            <div class="nd-stat-card">
+              <span class="nd-stat-label">Blocked Providers</span>
+              <span class="nd-stat-value" id="nd-blocked-count">0</span>
+            </div>
+          </div>
+          <h3>7-Day Usage</h3>
+          <div id="nd-usage-chart" class="nd-usage-chart"></div>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h2>Bandwidth</h2>
+        <div class="bandwidth-stats">
+          <div class="bw-stat">
+            <span class="bw-label">Total</span>
+            <span class="bw-value" id="bw-total">0 B</span>
+          </div>
+          <div class="bw-stat">
+            <span class="bw-label">Today</span>
+            <span class="bw-value" id="bw-today">0 B</span>
+          </div>
+          <div class="bw-stat">
+            <span class="bw-label">This Session</span>
+            <span class="bw-value" id="bw-session">0 B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-section db-legal-notice">
+        <h2>Legal &amp; Disclaimer</h2>
+        <p>DBlockbuster is a protocol and tool for decentralized content distribution. The DBlockbuster project and StreamPal do not host, store, upload, or distribute any media content. All content is served by independent volunteer providers. Providers are solely responsible for ensuring their content complies with applicable copyright and intellectual property laws in their jurisdiction.</p>
+        <p>Users accessing content via the DBlockbuster P2P network do so at their own discretion. For DMCA takedown requests, contact the network administrators through the admin dashboard. Reports can also be submitted via the Report button on any content page.</p>
+      </div>
+    </section>
+
+    <!-- Settings Page -->
+    <section data-page="settings">
+      <div class="page-header">
+        <h1>Settings</h1>
+      </div>
+      <div class="settings-page-grid">
+        <div class="settings-card">
+          <h3>Playback</h3>
+          <div class="settings-field">
+            <label for="pref-quality">Preferred Quality</label>
+            <select id="pref-quality">
+              <option value="auto">Auto</option>
+              <option value="720p">720p</option>
+              <option value="1080p">1080p</option>
+              <option value="4k">4K</option>
+            </select>
+          </div>
+          <div class="settings-field">
+            <label for="pref-server">Preferred Server</label>
+            <select id="pref-server"></select>
+          </div>
+          <div class="settings-field">
+            <label class="toggle-label">
+              <input type="checkbox" id="pref-autoplay" checked>
+              <span class="toggle-slider"></span>
+              Autoplay next episode
+            </label>
+          </div>
+          <div class="settings-field">
+            <label class="toggle-label">
+              <input type="checkbox" id="pref-auto-continue" checked>
+              <span class="toggle-slider"></span>
+              Auto-continue where you left off
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Display</h3>
+          <div class="settings-field">
+            <label for="pref-subtitle-lang">Subtitle Language</label>
+            <select id="pref-subtitle-lang">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="pt">Portuguese</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+              <option value="ar">Arabic</option>
+              <option value="hi">Hindi</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="settings-field">
+            <label class="toggle-label">
+              <input type="checkbox" id="pref-theme">
+              <span class="toggle-slider"></span>
+              Light theme
+            </label>
+          </div>
+          <div class="settings-field">
+            <label class="toggle-label">
+              <input type="checkbox" id="pref-notifications" checked>
+              <span class="toggle-slider"></span>
+              Enable notifications
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Data</h3>
+          <div class="settings-actions">
+            <button id="pref-export" class="settings-action-btn">Export Settings</button>
+            <button id="pref-import" class="settings-action-btn">Import Settings</button>
+            <button id="pref-reset" class="settings-action-btn settings-action-danger">Reset to Defaults</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Page -->
+    <section data-page="faq">
+      <div class="page-header">
+        <h1>Frequently Asked Questions</h1>
+      </div>
+      <div class="faq-container">
+
+
+                <div class="faq-item">
+          <button class="faq-question">What is StreamPal?</button>
+          <div class="faq-answer">
+            <p>StreamPal is a free streaming discovery platform that lets you browse, search, and watch movies and TV shows. We aggregate content from multiple embed servers so you always have options if one source isn't working.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is StreamPal?</button>
+          <div class="faq-answer">
+            <p>StreamPal is a free streaming discovery platform that lets you browse, search, and watch movies and TV shows. We aggregate content from multiple embed servers so you always have options if one source isn't working.</p>
+          </div>
+        </div>
+
+
+        <div class="faq-item">
+          <button class="faq-question">Is StreamPal free to use?</button>
+          <div class="faq-answer">
+            <p>Yes, StreamPal is completely free. There are no subscriptions, accounts, or hidden fees. Just open the site and start watching.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I change the video server?</button>
+          <div class="faq-answer">
+            <p>Click the settings icon (gear) in the top navigation bar and select a different server. You can also switch servers directly on the watch page using the server buttons below the player. If one server isn't working, try another.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How does My List work?</button>
+          <div class="faq-answer">
+            <p>Click the "+ My List" button on any movie or show detail page to bookmark it. Your list is saved in your browser's local storage, so it persists between sessions on the same device. No account is needed.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I share a movie or show with someone?</button>
+          <div class="faq-answer">
+            <p>Yes! On any detail or watch page, click the "Share" button to copy a direct link. When someone opens the link, they'll go straight to that movie or show.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does StreamPal track my watch history?</button>
+          <div class="faq-answer">
+            <p>StreamPal keeps a local watch history in your browser so you can easily find what you've watched recently. This data never leaves your device. You can clear it at any time from the History page.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">A video isn't loading or is buffering. What should I do?</button>
+          <div class="faq-answer">
+            <p>Try switching to a different server using the server buttons on the watch page or the settings gear in the navbar. Different servers may perform better depending on your location and internet connection.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does StreamPal host any content?</button>
+          <div class="faq-answer">
+            <p>No. StreamPal is an independent website that does not host, store, or upload any video files. All content is provided by third-party embed servers or volunteer P2P providers on the decentralized DBlockbuster network. You have full user-side moderation controls on the Moderation page (blocking providers, hiding titles/keywords, blocking nodes, and submitting P2P reports).</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is DBlockbuster and what are the three server options?</button>
+          <div class="faq-answer">
+            <p>DBlockbuster is a decentralized peer-to-peer streaming network integrated into StreamPal. It offers three connection modes as separate server options:</p>
+            <p><strong>DBlockbuster P2P (Server 7)</strong> &mdash; Direct peer-to-peer. Fastest and most private, but may not work behind strict NAT.</p>
+            <p><strong>DBlockbuster STUN (Server 8)</strong> &mdash; Uses public STUN servers to punch through NAT. The connection is still direct once established. Works behind most network setups.</p>
+            <p><strong>DBlockbuster TURN (Server 9)</strong> &mdash; Relays media through a TURN server. Works everywhere, including behind symmetric NAT and strict firewalls, at the cost of slightly higher latency.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I become a DBlockbuster provider?</button>
+          <div class="faq-answer">
+            <p>Download the DBlockbuster Electron App from the <a href="docs/index.html" style="color:#7c3aed;">Provider Documentation</a> page. Install it, configure your content directory, and the app will automatically connect to the network. No port forwarding or networking knowledge is required — WebRTC STUN/TURN servers handle everything.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is P2P streaming safe and legal?</button>
+          <div class="faq-answer">
+            <p>DBlockbuster uses RSA + JWT authentication, SHA-256 file hashing, and Merkle tree verification to ensure connection and content integrity. As for legality, providers are responsible for ensuring the content they share complies with copyright laws in their jurisdiction. StreamPal and DBlockbuster do not host or distribute any content.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">A DBlockbuster server isn't working. What should I do?</button>
+          <div class="faq-answer">
+            <p>DBlockbuster depends on volunteer providers being online and having the content you're looking for. If the P2P server fails, try DBlockbuster STUN (Server 8), which handles most NAT configurations. If that also fails, try DBlockbuster TURN (Server 9), which relays through a server and works behind any firewall. If no providers are available at all, switch to one of the embed servers (Servers 1&ndash;6). Check the network status on the DBlockbuster page to see how many providers are currently online.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Which DBlockbuster server should I use?</button>
+          <div class="faq-answer">
+            <p>Start with <strong>DBlockbuster P2P</strong> for the best performance. If the connection fails or buffers, try <strong>DBlockbuster STUN</strong>. If you're on a corporate or university network with a strict firewall, use <strong>DBlockbuster TURN</strong> &mdash; it's the most reliable but adds a small amount of latency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent player host: lives outside the pages so it is never reloaded.
+       It docks over #player-slot on the Watch page and floats as a mini player elsewhere. -->
+  <div id="player-host" class="hidden">
+    <div id="mini-bar" class="mini-bar">
+      <span id="mini-title" class="mini-title"></span>
+      <button id="mini-expand" class="mini-btn" title="Back to Watch" aria-label="Back to Watch">&#x2922;</button>
+      <button id="mini-close" class="mini-btn" title="Stop and close" aria-label="Stop and close">&times;</button>
+    </div>
+      <div id="player-container">
+        <iframe id="video-player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" src="about:blank"></iframe>
+        <div id="p2p-player" class="hidden">
+          <video id="p2p-video" autoplay playsinline controls></video>
+          <div id="p2p-overlay">
+            <div id="p2p-status">
+              <div class="p2p-spinner"></div>
+              <span id="p2p-status-text">Searching for providers...</span>
+            </div>
+            <div id="p2p-info" class="hidden">
+              <span id="p2p-peer-id"></span>
+              <span id="p2p-transfer-rate"></span>
+              <span id="p2p-connection-type"></span>
+              <span id="p2p-bitrate"></span>
+              <span id="p2p-buffer"></span>
+              <span id="p2p-packets"></span>
+            </div>
+            <div id="p2p-provider-actions" class="hidden">
+              <button id="p2p-report-btn" class="p2p-action-btn" title="Report provider">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                Report
+              </button>
+              <button id="p2p-block-btn" class="p2p-action-btn p2p-block" title="Block this provider">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                Block
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Auto-play next episode -->
+      <div id="autoplay-overlay" class="hidden">
+        <div class="autoplay-content">
+          <span>Next episode in <strong id="autoplay-countdown">10</strong>s</span>
+          <button id="autoplay-now" class="btn-play autoplay-btn">Play Now</button>
+          <button id="autoplay-cancel" class="btn-outline autoplay-btn">Cancel</button>
+        </div>
+      </div>
+      <!-- Provider rating prompt -->
+      <div id="rating-prompt" class="hidden">
+        <span>How's this provider?</span>
+        <button id="rating-up" class="rating-btn rating-up" title="Good">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        </button>
+        <button id="rating-down" class="rating-btn rating-down" title="Bad">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+        </button>
+        <button id="rating-dismiss" class="rating-btn rating-dismiss" title="Dismiss">&times;</button>
+      </div>
+  </div>
+
+
+  <!-- Continue Watching Bar -->
+  <div id="continue-watching-bar" class="hidden">
+    <div class="cw-content">
+      <span class="cw-label">Continue Watching</span>
+      <span id="cw-title" class="cw-title"></span>
+      <span id="cw-subtitle" class="cw-subtitle"></span>
+      <button id="cw-resume-btn" class="btn-play cw-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Resume
+      </button>
+      <button id="cw-dismiss-btn" class="cw-dismiss" aria-label="Dismiss">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal">
+    <div class="modal-content">
+      <h2>Report Content</h2>
+      <select id="report-reason">
+        <option value="">Select a reason...</option>
+        <option value="broken">Broken / Not Working</option>
+        <option value="wrong-content">Wrong Content</option>
+        <option value="inappropriate">Inappropriate Content</option>
+        <option value="copyright">Copyright Issue</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea id="report-details" placeholder="Additional details (optional)"></textarea>
+      <div id="report-provider-section" class="hidden">
+        <label class="report-block-label">
+          <input type="checkbox" id="report-block-provider" checked>
+          Also block this provider locally
+        </label>
+      </div>
+      <div class="modal-buttons">
+        <button id="report-submit" class="btn-play">Submit</button>
+        <button id="report-cancel" class="btn-outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-spinner" class="hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-disclaimer">This website does not host any of the files listed or previewed on our site. All content is provided by third-party embed servers or volunteer P2P providers via the DBlockbuster network. We are not liable for any copyrighted content &mdash; please reach out to the file providers if you have any issues.</p>
+    <div class="footer-links">
+      <a href="#/dblockbuster">DBlockbuster Network</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="docs/index.html">Provider Docs</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="#/faq">FAQ</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="#/moderation">Moderation</a>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyright-year">2025</span> StreamPal &mdash; GPL v3</span>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="navbar.js"></script>
+  <script src="dblockbuster-hub.js"></script>
+  <script src="dblockbuster-libp2p.js"></script>
+  <script src="p2p-network.js"></script>
+
+  <script src="extras.js"></script>
 </body>
+<script unsafe-inline >
+// Navbar .js 
+
+// Glue between the Bootstrap slide-out menu and the rest of StreamPal.
+(function () {
+  var menu = document.getElementById('nav-menu');
+  if (!menu || !window.bootstrap) return;
+
+  // Close the menu after choosing a page (capture phase, so other handlers can't block it)
+  menu.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-link')) return;
+    var open = bootstrap.Offcanvas.getInstance(menu);
+    if (open) open.hide();
+  }, true);
+
+  // Don't leave the settings popup sitting behind the menu
+  menu.addEventListener('show.bs.offcanvas', function () {
+    document.getElementById('settings-dropdown').classList.remove('active');
+  });
+
+  // Close it if the window is widened to the desktop layout
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) {
+    var open = bootstrap.Offcanvas.getInstance(menu);
+    if (e.matches && open) open.hide();
+  });
+})();
 
 
-<footer>
 
-  <p class="footerClass footerClassTop"> This website does not host any of the files listed or previewed or viewied on
-    our site. So we
-    are not liable for any copyright files please reach out to the file providers if you have any issues!</p>
-
-
-
-
-  <img class="footerClassImg" src="assets/footers/banner.png">
-  <p class="footerClass">
-  <div class="footerTitle">&copy; &reg;2023 StreamPal MIT
-    <div> <a href="mailto:john1234brown23@gmail.com?subject=ContactatStreamPal&amp;body=Message from StreamPal site. : "
-        style="color:rgba(159, 71, 241, 0.897)  ">Contact</a>
-    </div>
-
-</footer>
-
+</script>
 </html>
