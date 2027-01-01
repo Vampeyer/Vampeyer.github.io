@@ -201,7 +201,7 @@ section[data-page].active { display: block; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
 #hero-banner .btn-mylist { color: #fff; }
 
-.carousel-section { padding: 1.25rem var(--gutter) .5rem; }
+.carousel-section { padding: 1.25rem var(--gutter) .5rem; padding: 50px; }
 .carousel-section h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: .75rem; }
 .carousel-wrapper { position: relative; }
 .carousel-track, .cast-track, .trailer-track { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
